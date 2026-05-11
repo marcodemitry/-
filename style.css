@@ -1,0 +1,509 @@
+/* style.css */
+
+body{
+
+    margin:0;
+    font-family:Arial;
+
+    background:
+    linear-gradient(
+    135deg,
+    #141e30,
+    #243b55);
+
+    color:white;
+
+    text-align:center;
+
+    overflow-x:hidden;
+}
+
+/* شاشة البداية */
+
+.startScreen{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f2027,
+    #203a43,
+    #2c5364);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:999999;
+}
+
+.setupBox{
+
+    background:
+    rgba(255,255,255,0.08);
+
+    padding:25px;
+
+    border-radius:25px;
+
+    width:90%;
+    max-width:500px;
+
+    box-shadow:
+    0 0 20px rgba(0,0,0,0.4);
+}
+
+.mainTitle{
+
+    position:absolute;
+
+    top:50px;
+
+    font-size:40px;
+
+    color:gold;
+}
+
+textarea{
+
+    width:100%;
+    height:140px;
+
+    border:none;
+
+    border-radius:20px;
+
+    padding:15px;
+
+    font-size:18px;
+
+    margin-top:15px;
+
+    resize:none;
+}
+
+.modeButtons{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:20px;
+}
+
+.modeBtn{
+
+    flex:1;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:15px;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    color:white;
+
+    transition:0.3s;
+}
+
+.modeBtn:hover{
+
+    transform:scale(1.05);
+}
+
+.friendsBtn{
+
+    background:#ff9800;
+}
+
+.teamsBtn{
+
+    background:#9c27b0;
+}
+
+/* المحتوى */
+
+.container{
+
+    padding:15px;
+}
+
+.topBar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:15px;
+}
+
+/* اللاعب الحالي */
+
+.actorCard{
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    margin-bottom:15px;
+
+    box-shadow:
+    0 0 20px rgba(255,215,0,0.3);
+
+    animation:
+    glow 2s infinite;
+}
+
+@keyframes glow{
+
+    0%{
+
+        transform:scale(1);
+    }
+
+    50%{
+
+        transform:scale(1.03);
+    }
+
+    100%{
+
+        transform:scale(1);
+    }
+}
+
+#actorName{
+
+    font-size:32px;
+
+    color:gold;
+}
+
+/* الفيلم */
+
+.movieCard{
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    margin-bottom:20px;
+}
+
+#movie{
+
+    font-size:40px;
+
+    min-height:60px;
+
+    animation:
+    movieAnim 0.5s;
+}
+
+@keyframes movieAnim{
+
+    from{
+
+        opacity:0;
+        transform:scale(0.6);
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* المؤقت */
+
+.timerContainer{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    margin:20px 0;
+}
+
+.progress-ring{
+
+    transform:rotate(-90deg);
+}
+
+.bgCircle{
+
+    fill:none;
+
+    stroke:
+    rgba(255,255,255,0.2);
+
+    stroke-width:12;
+}
+
+.progressCircle{
+
+    fill:none;
+
+    stroke:gold;
+
+    stroke-width:12;
+
+    stroke-dasharray:471;
+
+    stroke-dashoffset:0;
+}
+
+.timerText{
+
+    position:absolute;
+
+    font-size:40px;
+
+    color:gold;
+
+    font-weight:bold;
+}
+
+/* الفرق */
+
+.teamsArea{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:20px;
+}
+
+.teamCard{
+
+    flex:1;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    transition:0.3s;
+}
+
+.activeTeam{
+
+    border:3px solid gold;
+
+    transform:scale(1.05);
+
+    box-shadow:
+    0 0 20px gold;
+}
+
+.teamScore{
+
+    font-size:42px;
+
+    margin-top:10px;
+}
+
+/* اللاعبين */
+
+.playersArea{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(150px,1fr));
+
+    gap:12px;
+
+    margin-top:20px;
+}
+
+.playerCard{
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border-radius:18px;
+
+    padding:15px;
+}
+
+.playerCard.active{
+
+    border:3px solid gold;
+
+    transform:scale(1.05);
+}
+
+.playerName{
+
+    font-size:24px;
+}
+
+.playerScore{
+
+    font-size:34px;
+
+    margin-top:10px;
+
+    color:gold;
+}
+
+/* الأزرار */
+
+.buttonsArea{
+
+    margin-top:25px;
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:10px;
+}
+
+button{
+
+    border:none;
+
+    padding:15px 22px;
+
+    border-radius:15px;
+
+    font-size:18px;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+button:hover{
+
+    transform:scale(1.05);
+}
+
+.showBtn{background:#ff9800;}
+.startBtn{background:#4CAF50;}
+.correctBtn{background:#2196f3;}
+.wrongBtn{background:#f44336;}
+.skipBtn{background:#9e9e9e;}
+.finishBtn{background:#9c27b0;}
+
+/* شاشة الفوز */
+
+.winnerScreen{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:
+    rgba(0,0,0,0.95);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:999999;
+}
+
+.winnerText{
+
+    font-size:50px;
+
+    color:gold;
+
+    margin-bottom:20px;
+}
+
+.restartBtn{
+
+    background:#4CAF50;
+}
+
+/* نافذة التخمين */
+
+.guesserModal{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:
+    rgba(0,0,0,0.93);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:999999;
+}
+
+#guesserButtons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:12px;
+
+    margin-top:20px;
+}
+
+.guessBtn{
+
+    background:#2196f3;
+}
+
+.closeBtn{
+
+    background:red;
+
+    margin-top:20px;
+}

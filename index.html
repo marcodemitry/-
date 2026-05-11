@@ -1,0 +1,275 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎬 لعبة تمثيل الأفلام</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+
+<div id="startScreen" class="startScreen">
+
+    <h1 class="mainTitle">
+        🎬 لعبة تمثيل الأفلام
+    </h1>
+
+    <div class="setupBox">
+
+        <h2>👥 أسماء اللاعبين</h2>
+
+        <textarea
+        id="playersInput"
+        placeholder="كل اسم في سطر"></textarea>
+
+        <div class="modeButtons">
+
+            <button
+            class="modeBtn friendsBtn"
+            onclick="selectMode('friends')">
+
+                👥 شلة صحاب
+
+            </button>
+
+            <button
+            class="modeBtn teamsBtn"
+            onclick="selectMode('teams')">
+
+                🏆 فريقين
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- شاشة الفوز -->
+
+<div id="winnerScreen"
+class="winnerScreen">
+
+    <div id="winnerText"
+    class="winnerText">
+
+    </div>
+
+    <button
+    class="restartBtn"
+    onclick="location.reload()">
+
+        🔄 لعب مرة أخرى
+
+    </button>
+
+</div>
+
+<!-- نافذة مين عرف -->
+
+<div id="guesserModal"
+class="guesserModal">
+
+    <h2>🎯 مين عرف الفيلم؟</h2>
+
+    <div id="guesserButtons">
+
+    </div>
+
+    <button
+    class="closeBtn"
+    onclick="closeGuesser()">
+
+        ❌ إلغاء
+
+    </button>
+
+</div>
+
+<div class="container">
+
+    <div class="topBar">
+
+        <div id="remainingMovies">
+
+            🎞️ المتبقي:
+            <span id="left">0</span>
+
+        </div>
+
+        <div id="currentMode">
+
+        </div>
+
+    </div>
+
+    <!-- اللاعب الحالي -->
+
+    <div id="actorCard"
+    class="actorCard">
+
+        <div id="actorName">
+
+        </div>
+
+    </div>
+
+    <!-- الفيلم -->
+
+    <div class="movieCard">
+
+        <div id="movie">
+
+            اضغط عرض فيلم
+
+        </div>
+
+    </div>
+
+    <!-- المؤقت -->
+
+    <div class="timerContainer">
+
+        <svg class="progress-ring"
+        width="170"
+        height="170">
+
+            <circle
+            class="bgCircle"
+            r="75"
+            cx="85"
+            cy="85"/>
+
+            <circle
+            id="progress"
+            class="progressCircle"
+            r="75"
+            cx="85"
+            cy="85"/>
+
+        </svg>
+
+        <div class="timerText">
+
+            <span id="time">
+
+                90
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- الفرق -->
+
+    <div id="teamsArea"
+    class="teamsArea">
+
+        <div id="team1"
+        class="teamCard activeTeam">
+
+            <h2>🔥 فريق 1</h2>
+
+            <div id="team1Score"
+            class="teamScore">
+
+                0
+
+            </div>
+
+        </div>
+
+        <div id="team2"
+        class="teamCard">
+
+            <h2>⚡ فريق 2</h2>
+
+            <div id="team2Score"
+            class="teamScore">
+
+                0
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- اللاعبين -->
+
+    <div id="playersArea"
+    class="playersArea">
+
+    </div>
+
+    <!-- الأزرار -->
+
+    <div class="buttonsArea">
+
+        <button
+        class="showBtn"
+        onclick="showMovie()">
+
+            🎬 عرض فيلم
+
+        </button>
+
+        <button
+        class="startBtn"
+        onclick="startRound()">
+
+            ▶ ابدأ الجولة
+
+        </button>
+
+        <button
+        class="correctBtn"
+        onclick="correct()">
+
+            ✔ صح
+
+        </button>
+
+        <button
+        class="wrongBtn"
+        onclick="wrongAnswer()">
+
+            ❌ غلط
+
+        </button>
+
+        <button
+        class="skipBtn"
+        onclick="skipMovie()">
+
+            ⏭️ عدّي
+
+        </button>
+
+        <button
+        class="finishBtn"
+        onclick="finishGame()">
+
+            🏆 إنهاء المباراة
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
